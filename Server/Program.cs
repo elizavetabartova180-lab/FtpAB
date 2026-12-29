@@ -15,7 +15,18 @@ namespace Server
         public static int Port;
         static void Main(string[] args)
         {
-            
+            Users.Add(new User("wwrline", "Asdfg123", @"C:\\Users\\ADMIN\\Desktop\\Ftp"));
+            Console.Write("Введите IP адрес сервера: ");
+            string sIpAdress = Console.ReadLine();
+            Console.Write("Введите порт: ");
+            string sPort = Console.ReadLine();
+            if(int.TryParse(sPort, out Port) && IPAddress.TryParse(sIpAdress, out IPAdress))
+            {
+                Console.ForegroundColor = ConsoleColor.Green;
+                Console.WriteLine("");
+                StartServer();
+            }
+            Console.Read();
         }
         public static bool AutorizationUser(string login, string password)
         {
